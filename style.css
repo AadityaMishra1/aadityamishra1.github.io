@@ -66,7 +66,6 @@ h2 {
   font-weight: 700;
   margin: 3rem 0 1.1rem;
 }
-.ps1 { color: var(--accent); font-weight: 400; }
 
 .rows { border-top: 1px solid var(--line); }
 
@@ -85,46 +84,19 @@ h2 {
 .k { font-weight: 700; overflow-wrap: anywhere; }
 .when { font-weight: 400; color: var(--muted); }
 .v { color: var(--fg); }
+
+.stack {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
 .v b { font-weight: 700; }
 
-/* terminal */
-#term {
-  margin-top: 3.5rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--faint);
-  font-size: 0.9rem;
-}
-
-#term-out { white-space: pre-wrap; word-break: break-word; }
-#term-out .cmd-echo { color: var(--muted); }
-
-.prompt-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5ch;
-}
-
-.prompt { color: var(--accent); white-space: nowrap; }
-
-#term-in {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  border: 0;
-  outline: none;
-  color: var(--fg);
-  font: inherit;
-  padding: 0;
-  caret-color: var(--accent);
-}
-
-footer { color: var(--muted); font-size: 0.85rem; margin-top: 1.75rem; }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 3.5rem; }
 
 @media (max-width: 560px) {
   body { font-size: 14px; }
   main { padding-top: 3.5rem; }
   .row { grid-template-columns: 1fr; gap: 0.1rem; padding: 0.6rem; }
-  .prompt { font-size: 0.85em; }
 }
