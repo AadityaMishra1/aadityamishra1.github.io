@@ -7,16 +7,14 @@
   const LINKS = {
     github: "https://github.com/AadityaMishra1",
     linkedin: "https://linkedin.com/in/aaditya-mishra-ncsu",
-    resume: "resume.pdf",
   };
 
   const FILES = {
     "about.txt":
       "Aaditya Mishra\n" +
-      "Computer engineering @ NC State, class of 2027.\n" +
-      "I like training things (RL, fine-tunes) and making\n" +
-      "things fast (JAX, C++, CUDA). Currently: AI eng\n" +
-      "intern @ Cast & Crew, research @ CoMail Lab.",
+      "Computer engineering @ NC State, class of 2028.\n" +
+      "Currently: Cast & Crew, CoMAIL Lab.\n" +
+      "Previously: Nutanix.",
     "contact.txt":
       "email    amishr26@ncsu.edu\n" +
       "github   github.com/AadityaMishra1\n" +
@@ -28,7 +26,7 @@
     "  help              this\n" +
     "  ls                list files\n" +
     "  cat <file>        print a file\n" +
-    "  open <target>     github | linkedin | resume\n" +
+    "  open <target>     github | linkedin\n" +
     "  clear             clear terminal";
 
   function print(text, cls) {
@@ -61,7 +59,7 @@
           print("opening " + arg + "...");
           window.open(url, "_blank", "noopener");
         } else {
-          print("open: unknown target. try: github, linkedin, resume");
+          print("open: unknown target. try: github, linkedin");
         }
         break;
       }

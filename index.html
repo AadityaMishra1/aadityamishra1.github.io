@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aaditya Mishra</title>
-  <meta name="description" content="Aaditya Mishra — computer engineering at NC State. ML systems, reinforcement learning, and fast numerical code.">
+  <meta name="description" content="Aaditya Mishra — computer engineering at NC State.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text x='1' y='13' font-family='monospace' font-size='13' fill='%230a7d33'>$</text></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -12,234 +12,44 @@
 <main>
   <header>
     <h1>Aaditya Mishra</h1>
-    <p class="tagline">computer engineering @ NC State '27 &middot; ML systems &amp; RL</p>
+    <p class="tagline">computer engineering @ NC State '28</p>
     <ul class="links">
       <li><a href="https://github.com/AadityaMishra1">github</a></li>
       <li><a href="https://linkedin.com/in/aaditya-mishra-ncsu">linkedin</a></li>
       <li><a href="mailto:amishr26@ncsu.edu">email</a></li>
-      <li><a href="resume.pdf">resume</a></li>
     </ul>
   </header>
 
-  <section class="intro">
-    <p>I train models and make code fast. Most of my work is ML systems — RL for
-    robotics, LLM-in-the-loop program search, fine-tuning — plus numerical
-    computing in JAX and C++.</p>
-    <p>Currently: AI engineering intern at Cast &amp; Crew, undergrad researcher
-    at NC State's CoMAIL lab. Previously Nutanix.</p>
-  </section>
+  <p class="intro">I'm an AI engineering intern at Cast&nbsp;&amp;&nbsp;Crew,
+  working on LLM evaluation and fine-tuning, and an undergraduate researcher
+  at NC State's CoMAIL lab, working on differentiable blood-flow simulation.
+  Previously, I was a systems engineering intern at Nutanix.</p>
 
-  <section id="projects">
+  <section>
     <h2>projects</h2>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name"><a href="https://github.com/AadityaMishra1/groundwork">groundwork</a></span>
-        <span class="meta">humanoid manipulation from scratch</span>
-      </div>
-      <p>Trained a simulated Unitree G1 with five-finger hands to walk to an
-      object, crouch, and lift it off the floor — PPO across 2,048 parallel
-      environments, no demonstrations, teleoperation, or motion capture.
-      <span class="result">76.3% verified grasp success</span> from near starts,
-      reproduced at 75.3% in a stricter environment. The docs catalogue three
-      caught generations of reward hacking, including a policy that scored 91%
-      by exploiting posture checks computed on the wrong link.</p>
-      <p class="tags">PyTorch &middot; Isaac Lab &middot; PPO &middot; MuJoCo</p>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name"><a href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle</a></span>
-        <span class="meta">a desktop environment for Claude Code</span>
-      </div>
-      <p>Spawns the real CLI in a PTY rather than wrapping the API: multi-tab
-      sessions, project discovery, git diffs, an activity feed, MCP monitoring.
-      <span class="result">Released for macOS / Windows / Linux</span> via GitHub
-      Releases and a <a href="https://github.com/AadityaMishra1/homebrew-gilfoyle">Homebrew tap</a>,
-      with a Rust native module for session indexing.</p>
-      <p class="tags">Electron &middot; React &middot; TypeScript &middot; Rust</p>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name"><a href="https://apps.apple.com/us/app/newsnine/id6759874484">NewsNine</a></span>
-        <span class="meta">swipe-based news app</span>
-      </div>
-      <p>One AI-summarized story per screen. The backend ingests ~40 sources
-      and clusters multi-outlet coverage of the same event into single stories
-      through a five-stage PostgreSQL pipeline. Apple and Google sign-in, push
-      notifications, offline caching.
-      <span class="result">Live on the iOS App Store.</span></p>
-      <p class="tags">React Native &middot; Expo &middot; TypeScript &middot; Supabase</p>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name">CacheForge</span>
-        <span class="meta">LLM-guided CPU cache policy search</span>
-      </div>
-      <p>A search loop where an LLM writes and revises C++ cache replacement
-      policies, compiled into the ChampSim simulator and benchmarked on SPEC
-      CPU 2006 — with a retrieval memory of past experiments and a surrogate
-      model that prunes candidates before simulation. Team course project
-      (ECE&nbsp;492).</p>
-      <p class="tags">Python &middot; C++ &middot; ChampSim &middot; scikit-learn</p>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name">Curious-Training</span>
-        <span class="meta">can a small model teach itself?</span>
-      </div>
-      <p>A 360M-parameter model proposes its own Python puzzles, filters for
-      learnable ones, verifies solutions by sandboxed execution, and
-      LoRA-fine-tunes on the verified pairs. Against a token-matched imitation
-      baseline on static human puzzles,
-      <span class="result">the self-directed loop won on all three seeds</span>
-      (0.12 / 0.18 / 0.18 vs 0.10 / 0.04 / 0.10 held-out solve rate), with the
-      falsification criterion stated before the runs.</p>
-      <p class="tags">PyTorch &middot; Transformers &middot; LoRA</p>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="name"><a href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero</a></span>
-        <span class="meta">end-to-end RL driving in CARLA</span>
-      </div>
-      <p>An agent drives 200–800 m city routes from a semantic camera and a
-      10-D state vector — PPO plus behavior cloning from an expert driver,
-      a custom CNN policy, and a ROS&nbsp;2 node publishing at 20&nbsp;Hz. Six
-      pre-registered training runs; the notes document a diagnosed simulator
-      data-contamination bug and an entropy-collapse failure analyzed across
-      81k episodes.</p>
-      <p class="tags">PyTorch &middot; Stable-Baselines3 &middot; CARLA &middot; ROS 2</p>
-    </div>
-
-    <details class="more-projects">
-      <summary>more projects</summary>
-
-      <div class="project">
-        <div class="project-head">
-          <span class="name"><a href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver</a></span>
-          <span class="meta">LLM evolution for vol surface fitting</span>
-        </div>
-        <p>FunSearch-style evolutionary loop that discovers implied-volatility
-        surface fitting algorithms. Best evolved strategy beat SABR, SVI, SSVI,
-        and Heston baselines with zero arbitrage violations across 15 datasets.</p>
-        <p class="tags">Python &middot; LLM program synthesis</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head">
-          <span class="name"><a href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">Contrarian Options Alpha Engine</a></span>
-          <span class="meta">C++20/Python options trading engine</span>
-        </div>
-        <p>Lock-free ring buffer at 29M msg/sec, pybind11 bridge with a 16.7×
-        speedup over pure Python, Kelly sizing and risk management, IBKR
-        paper/live integration.</p>
-        <p class="tags">C++20 &middot; Python &middot; pybind11</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head">
-          <span class="name"><a href="https://github.com/AadityaMishra1/starlink-sim">starlink-sim</a></span>
-          <span class="meta">hardware-first satellite pass simulator</span>
-        </div>
-        <p>Every network metric emerges from modeled spacecraft state: SGP4
-        orbit → 1,280-element phased array → thermal ODE → power bus → link
-        budget → DVB-S2 modem. Inject hardware faults and trace every lost
-        packet to its root cause.</p>
-        <p class="tags">TypeScript</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head">
-          <span class="name"><a href="https://almanaccal.com">Almanac</a></span>
-          <span class="meta">syllabus → calendar</span>
-        </div>
-        <p>Upload a course syllabus PDF, an LLM extracts the deadlines, you
-        review them, and the approved ones sync to Google Calendar. Live at
-        <a href="https://almanaccal.com">almanaccal.com</a>.</p>
-        <p class="tags">Next.js &middot; TypeScript &middot; Prisma &middot; Postgres</p>
-      </div>
-
-      <div class="project">
-        <div class="project-head">
-          <span class="name"><a href="https://github.com/AadityaMishra1/receipts">receipts</a></span>
-          <span class="meta">iMessage agent for social debts</span>
-        </div>
-        <p>Reads your iMessage threads locally and tracks the invisible ledger
-        of promises, questions, and IOUs — then texts you a three-line morning
-        digest of who owes whom what. Built for the Photon iMessage Build
-        Challenge.</p>
-        <p class="tags">TypeScript &middot; imessage-kit &middot; Groq</p>
-      </div>
-    </details>
+    <ul class="list">
+      <li><a href="https://github.com/AadityaMishra1/groundwork">groundwork</a> — humanoid manipulation with RL in Isaac Lab.</li>
+      <li><a href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle</a> — a desktop environment for Claude Code.</li>
+      <li><a href="https://apps.apple.com/us/app/newsnine/id6759874484">NewsNine</a> — a swipe-based news app on the iOS App Store.</li>
+      <li><span class="name">CacheForge</span> — evolving CPU cache replacement policies with an LLM.</li>
+      <li><span class="name">Curious-Training</span> — a small language model that writes its own training curriculum.</li>
+      <li><a href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero</a> — end-to-end RL driving in CARLA.</li>
+      <li><a href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver</a> — program evolution for implied-volatility surfaces.</li>
+      <li><a href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">options engine</a> — a C++20/Python options trading engine.</li>
+      <li><a href="https://github.com/AadityaMishra1/starlink-sim">starlink-sim</a> — a hardware-driven Starlink pass simulator.</li>
+      <li><a href="https://almanaccal.com">Almanac</a> — syllabus to calendar.</li>
+      <li><a href="https://github.com/AadityaMishra1/receipts">receipts</a> — an iMessage agent for unanswered texts and IOUs.</li>
+    </ul>
   </section>
 
-  <section id="experience">
+  <section>
     <h2>experience</h2>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="where">Cast &amp; Crew</span>
-        <span class="when">Jun 2026 – present</span>
-      </div>
-      <div class="role">AI engineering intern — payroll platform for entertainment productions</div>
-      <p>Regression-testing harness for LLM outputs on a self-hosted Kubernetes
-      pool: every PR is scored against a labeled dataset and merges that
-      regress accuracy are blocked. Fine-tuned an open-weight Qwen model on
-      historical documents to move inference off a hosted API, and built a
-      validation layer that narrows manual review of 15,000 weekly payrolls to
-      flagged rows.</p>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="where">CoMAIL Lab, NC State</span>
-        <span class="when">Jan 2026 – present</span>
-      </div>
-      <div class="role">undergraduate research assistant — scientific computing</div>
-      <p>Ported a 1D Navier–Stokes blood-flow solver from MATLAB to JAX:
-      matches the reference to ~1e-13 over 66,000 sequential timesteps while
-      running ~8× faster. Built an inverse solve with JAX autodiff and L-BFGS
-      that recovers arterial stiffness from patient measurements.</p>
-    </div>
-
-    <div class="entry">
-      <div class="entry-head">
-        <span class="where">Nutanix</span>
-        <span class="when">May 2025 – Aug 2025</span>
-      </div>
-      <div class="role">systems engineering intern — enterprise cloud infrastructure</div>
-      <p>Improved retrieval accuracy of a company-wide RAG assistant: wrote an
-      automated harness replaying previously failed queries and scoring both
-      the answer and its cited source, then restructured 122 knowledge-base
-      entries after measuring that tables retrieve more reliably than prose.
-      3rd place in the intern hackathon with a computer-vision privacy tool.</p>
-    </div>
-  </section>
-
-  <section id="etc">
-    <h2>etc</h2>
-    <div class="entry">
-      <div class="entry-head">
-        <span class="where">NC State University</span>
-        <span class="when">expected May 2027</span>
-      </div>
-      <p>B.S. Computer Engineering, minor in Economics. Coursework: parallel
-      computer architecture, generative AI, software for robotics, linear
-      systems.</p>
-    </div>
-    <div class="entry">
-      <div class="entry-head">
-        <span class="where">SolarPack — NC State solar racing</span>
-        <span class="when">2024 – present</span>
-      </div>
-      <p>Embedded and power electronics for a solar EV: a 250–420&nbsp;V →
-      13.7&nbsp;V buck converter measured at 82–85% efficiency, and firmware
-      for the decentralized low-voltage system coordinating over CAN.</p>
-    </div>
+    <ul class="list">
+      <li>2026&ndash; &middot; Cast &amp; Crew &middot; AI engineering intern &middot; LLM evaluation and fine-tuning.</li>
+      <li>2026&ndash; &middot; CoMAIL Lab, NC State &middot; undergraduate researcher &middot; hemodynamics solvers in JAX.</li>
+      <li>2025 &middot; Nutanix &middot; systems engineering intern &middot; retrieval for an internal RAG assistant.</li>
+      <li>2024&ndash; &middot; SolarPack &middot; embedded software and power electronics for a solar race car.</li>
+    </ul>
   </section>
 
   <div id="term">
@@ -251,7 +61,7 @@
   </div>
 
   <footer>
-    <p>&copy; 2026 Aaditya Mishra &middot; <a href="https://github.com/AadityaMishra1/aadityamishra1.github.io">source</a></p>
+    <p>&copy; 2026 &middot; <a href="https://github.com/AadityaMishra1/aadityamishra1.github.io">source</a></p>
   </footer>
 </main>
 <script src="script.js"></script>
