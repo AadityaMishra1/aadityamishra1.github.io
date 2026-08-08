@@ -138,6 +138,7 @@ a.k:hover { color: var(--accent); }
 }
 
 .org { font-weight: 600; letter-spacing: -0.01em; }
+.org a:hover { color: var(--accent); }
 .role { font-weight: 400; color: var(--secondary); }
 .row .v .desc + .stack { margin-top: 0.15rem; }
 .org + .desc { color: var(--secondary); }
