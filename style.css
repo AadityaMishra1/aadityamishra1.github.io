@@ -134,10 +134,11 @@ a.k:hover { color: var(--accent); }
   width: 68px;
   height: 68px;
   object-fit: contain;
-  background: #fff;
-  border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 7px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo.inv { filter: invert(1); }
 }
 
 .v p { margin: 0; }
