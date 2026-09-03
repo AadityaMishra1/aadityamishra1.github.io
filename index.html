@@ -4,158 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aaditya Mishra</title>
-  <meta name="description" content="Aaditya Mishra, computer engineering at NC State.">
+  <meta name="description" content="Aaditya Mishra, a computer engineering student at NC State.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b8552f'/><text x='3' y='12' font-family='monospace' font-size='10' fill='%23faf9f6'>am</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <main>
   <header>
     <h1>Aaditya Mishra</h1>
-    <p class="tagline">computer engineering @ NC State '28</p>
+    <p class="tagline">computer engineering @ NC State</p>
     <nav class="links">
       <a href="https://github.com/AadityaMishra1">github<span class="arr">&#8599;</span></a>
+      <a href="projects/index.html">projects</a>
+      <a href="resume.pdf">resume<span class="arr">&#8599;</span></a>
       <a href="https://linkedin.com/in/aaditya-mishra-ncsu">linkedin<span class="arr">&#8599;</span></a>
       <a href="mailto:amishr26@ncsu.edu">email<span class="arr">&#8599;</span></a>
     </nav>
   </header>
 
-  <p class="intro">I'm an intern on the AI team at Cast&nbsp;&amp;&nbsp;Crew,
-  and I do research on blood-flow simulation at NC State's CoMAIL lab. Before
-  that I was at Nutanix.</p>
-
-  <p class="intro aside">In my free time I play poker. I won NC State's
-  semester-long tournament in spring '26, mostly by overplaying T6s.</p>
+  <p class="intro">At Cast&nbsp;&amp;&nbsp;Crew, I train an in-house transformer and
+  build the evaluation system that catches regressions before they ship. At NC
+  State's CoMAIL lab, I backpropagate through fluid simulations to recover
+  physical parameters from noisy data.</p>
 
   <section>
-    <h2>Experience</h2>
-    <div class="rows">
-      <div class="row">
-        <span class="k when">2026&ndash;<img class="logo" src="logos/castcrew.png" alt=""></span>
-        <div class="v">
-          <p class="org">Cast &amp; Crew <span class="role">· AI engineering intern</span></p>
-          <p class="desc">I build the evaluation infrastructure that decides whether
-          a model change can merge, and the validation layer that narrowed
-          manual review of 15,000 weekly payrolls down to flagged rows.</p>
-        </div>
-      </div>
-      <div class="row">
-        <span class="k when">2026&ndash;<img class="logo" src="logos/comail.png" alt=""></span>
-        <div class="v">
-          <p class="org"><a href="https://mehranmirramezani.github.io/index.html">CoMAIL Lab, NC State<span class="arr">&#8599;</span></a> <span class="role">· undergraduate researcher</span></p>
-          <p class="desc">I ported the lab's blood-flow solver from MATLAB to JAX,
-          where it runs 8x faster, and built an inverse solve that recovers
-          artery stiffness from patient measurements.</p>
-        </div>
-      </div>
-      <div class="row">
-        <span class="k when">2025<img class="logo" src="logos/nutanix.svg" alt=""></span>
-        <div class="v">
-          <p class="org">Nutanix <span class="role">· systems engineering intern</span></p>
-          <p class="desc">I worked on retrieval for the company-wide RAG assistant,
-          including a harness that replays every failed query and scores the
-          answer against its cited source. Took 3rd at the intern
-          hackathon.</p>
-        </div>
-      </div>
-      <div class="row">
-        <span class="k when">2024&ndash;<img class="logo inv" src="logos/solarpack.png" alt=""></span>
-        <div class="v">
-          <p class="org">SolarPack <span class="role">· NC State solar racing</span></p>
-          <p class="desc">I work on the car's low-voltage firmware, where I
-          refactored the shared C++ CAN API into per-device modules, including
-          the one that spoofs a Toyota Camry instrument cluster. I also worked
-          on the 250-420 V buck converter that charges the car's battery.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Projects</h2>
+    <h2>Selected work</h2>
     <div class="rows">
       <div class="row">
         <a class="k" href="https://github.com/AadityaMishra1/groundwork">groundwork<span class="arr">&#8599;</span></a>
         <div class="v">
-          <p class="desc">Humanoid manipulation with RL in Isaac Lab. 76% grasp success, zero demonstrations.</p>
-          <p class="stack">PyTorch · Isaac Lab · MuJoCo</p>
+          <p class="desc">I trained a Unitree G1 in simulation to pick objects
+          off the floor with PPO and no demonstrations. After the first policy
+          gamed my success metric, I rebuilt the evaluator around contact
+          physics; the new policy succeeded in 229 of 300 trials that began
+          near the object. The full walk-to-grasp chain remains unsolved.</p>
+          <p class="tech">Python · PyTorch · Isaac Lab · RSL-RL</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="k">Curious</span>
+        <div class="v">
+          <p class="desc">Curious attaches an 83M-parameter side transformer to
+          a frozen 4B code model. I built the model and training system; the
+          latest completed run reduced held-out next-token loss by 5.6% without
+          changing the base weights, but it has not improved end-to-end coding
+          yet.</p>
+          <p class="tech">Python · PyTorch · Hugging Face Transformers · CUDA</p>
         </div>
       </div>
       <div class="row">
         <a class="k" href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle<span class="arr">&#8599;</span></a>
         <div class="v">
-          <p class="desc">A desktop environment for Claude Code. Shipped for macOS, Windows, and Linux via Homebrew.</p>
-          <p class="stack">Electron · React · TypeScript · Rust</p>
+          <p class="desc">Gilfoyle wraps the Claude Code CLI in a cross-platform
+          desktop app with persistent terminals, project switching, agent
+          status, and Git diffs. Moving session indexing into Rust cut a
+          1,848-session benchmark from 2.8 seconds to 0.7.</p>
+          <p class="tech">TypeScript · Electron · React · Rust</p>
         </div>
       </div>
       <div class="row">
         <a class="k" href="https://apps.apple.com/us/app/newsnine/id6759874484">NewsNine<span class="arr">&#8599;</span></a>
         <div class="v">
-          <p class="desc">A swipe-based news app, live on the iOS App Store. 40 sources clustered into one feed.</p>
-          <p class="stack">React Native · Expo · Supabase</p>
+          <p class="desc">I shipped NewsNine to the App Store and built the
+          pipeline behind it: ingest coverage from more than 30 publishers,
+          cluster overlapping stories, and produce one multi-source brief per
+          event.</p>
+          <p class="tech">TypeScript · React Native · Expo · Supabase</p>
         </div>
       </div>
       <div class="row">
         <a class="k" href="https://github.com/AadityaMishra1/CacheForge">CacheForge<span class="arr">&#8599;</span></a>
         <div class="v">
-          <p class="desc">An LLM evolves CPU cache replacement policies, benchmarked in ChampSim against Hawkeye.</p>
-          <p class="stack">Python · C++ · ChampSim</p>
+          <p class="desc">CacheForge adapts the method from Google DeepMind's
+          <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch
+          paper</a> to discover CPU cache algorithms. An LLM generates C++
+          replacement policies, compiles them into ChampSim, and benchmarks them
+          on SPEC CPU traces; measured IPC and a retrieval memory of prior
+          experiments guide each new generation.</p>
+          <p class="tech">Python · C++ · ChampSim · SQLite · Groq · GPT-4o</p>
+        </div>
+      </div>
+    </div>
+    <p class="more-work"><a href="projects/index.html">all projects &rarr;</a></p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="rows">
+      <div class="row">
+        <span class="k when">Jun 2026&ndash;Present<img class="logo" src="logos/castcrew.png" alt=""></span>
+        <div class="v">
+          <p class="org">Cast &amp; Crew <span class="role">· AI engineering intern</span></p>
+          <p class="desc">I work on document extraction used to process roughly
+          15,000 payrolls each week. I built an AWS service that tests each
+          change before it merges, plus a CLI and Claude Code skill that trace
+          failed files across S3, databases, and Kafka. I'm now training an
+          in-house extraction model.</p>
         </div>
       </div>
       <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/Curious-Training">Curious-Training<span class="arr">&#8599;</span></a>
+        <span class="k when">Jan 2026&ndash;Present<img class="logo" src="logos/comail.png" alt=""></span>
         <div class="v">
-          <p class="desc">A small language model that writes its own training curriculum. Beat a matched imitation baseline on 3/3 seeds.</p>
-          <p class="stack">PyTorch · Transformers · LoRA</p>
+          <p class="org"><a href="https://mehranmirramezani.github.io/group.html">CoMAIL Lab, NC State<span class="arr">&#8599;</span></a> <span class="role">· undergraduate researcher</span></p>
+          <p class="meta">Advised by Prof. Mehran Mirramezani</p>
+          <p class="desc">I built a differentiable fluid simulator in JAX that
+          uses automatic differentiation and L-BFGS to fit physical parameters
+          from pressure and flow data. It ran 2.4&times; faster than the previous
+          solver on the same benchmark and showed which parameters could be
+          recovered from noisy measurements. We're now moving to patient data.</p>
         </div>
       </div>
       <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero<span class="arr">&#8599;</span></a>
+        <span class="k when">May&ndash;Aug 2025<img class="logo" src="logos/nutanix.svg?v=2" alt=""></span>
         <div class="v">
-          <p class="desc">End-to-end RL driving in CARLA: PPO plus behavior cloning from a single camera.</p>
-          <p class="stack">PyTorch · Stable-Baselines3 · ROS 2</p>
+          <p class="org">Nutanix <span class="role">· systems engineering intern</span></p>
+          <p class="desc">I built search and indexing for SE-GPT, Nutanix's
+          internal assistant for hybrid-cloud systems engineers. For the intern
+          hackathon, I built local middleware that masked sensitive data before
+          LLM requests left the user's machine; our team placed third.</p>
         </div>
       </div>
       <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver<span class="arr">&#8599;</span></a>
+        <span class="k when">Aug 2024&ndash;Present<img class="logo inv" src="logos/solarpack.png" alt=""></span>
         <div class="v">
-          <p class="desc">Program evolution for implied-volatility surfaces. Zero arbitrage violations across 15 datasets.</p>
-          <p class="stack">Python · NumPy/SciPy</p>
-        </div>
-      </div>
-      <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">options-engine<span class="arr">&#8599;</span></a>
-        <div class="v">
-          <p class="desc">A C++20/Python options trading engine. 29M msgs/sec ring buffer, 16.7x over pure Python.</p>
-          <p class="stack">C++20 · pybind11 · IBKR API</p>
-        </div>
-      </div>
-      <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/starlink-sim">starlink-sim<span class="arr">&#8599;</span></a>
-        <div class="v">
-          <p class="desc">A Starlink pass simulator where every dropped packet traces to a hardware cause.</p>
-          <p class="stack">TypeScript · SGP4</p>
-        </div>
-      </div>
-      <div class="row">
-        <a class="k" href="https://almanaccal.com">Almanac<span class="arr">&#8599;</span></a>
-        <div class="v">
-          <p class="desc">Turns a syllabus PDF into calendar events. Live at almanaccal.com.</p>
-          <p class="stack">Next.js · Prisma · Postgres</p>
-        </div>
-      </div>
-      <div class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/receipts">receipts<span class="arr">&#8599;</span></a>
-        <div class="v">
-          <p class="desc">An iMessage agent that tracks unanswered texts and IOUs across your threads.</p>
-          <p class="stack">TypeScript · Groq</p>
+          <p class="org">SolarPack <span class="role">· programming lead</span></p>
+          <p class="desc">I lead software for NC State's solar race car. I
+          integrated live CAN data into the driver display and fixed braking,
+          battery, and drivetrain firmware used in competition. One of those
+          fixes restored the brake light.</p>
         </div>
       </div>
     </div>
   </section>
+
+  <p class="intro aside">Outside work, I play poker.</p>
 
   <footer>
     <p>&copy; 2026 &middot; <a href="https://github.com/AadityaMishra1/aadityamishra1.github.io">source</a></p>

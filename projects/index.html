@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Aaditya Mishra</title>
+  <meta name="description" content="Projects by Aaditya Mishra.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b8552f'/><text x='3' y='12' font-family='monospace' font-size='10' fill='%23faf9f6'>am</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=18">
+</head>
+<body class="projects-page">
+<main>
+  <header>
+    <h1><a href="../index.html">Aaditya Mishra</a></h1>
+    <p class="tagline">computer engineering @ NC State</p>
+    <nav class="links" aria-label="Project page links">
+      <a href="../index.html">home</a>
+      <a href="https://github.com/AadityaMishra1">github<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="../resume.pdf">resume<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="mailto:amishr26@ncsu.edu">email<span class="arr" aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="rows">
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/groundwork">groundwork<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I trained a Unitree G1 in Isaac Lab to pick objects
+        off the floor with PPO and no demonstrations. After the first policy
+        gamed my success metric, I rebuilt the evaluator around contact physics;
+        the new policy succeeded in 229 of 300 trials that began near the
+        object. The full walk-to-grasp chain remains unsolved.</p>
+        <p class="tech">Python · PyTorch · Isaac Lab · RSL-RL</p>
+      </article>
+
+      <article class="row">
+        <span class="k">Curious</span>
+        <p class="desc">I attached an 83M-parameter side transformer to a
+        frozen 4B code model and built the PyTorch training and evaluation
+        system around it. The latest completed run reduced held-out next-token
+        loss by 5.6% without changing the base weights, but has not improved
+        end-to-end coding yet.</p>
+        <p class="tech">Python · PyTorch · Hugging Face Transformers · CUDA</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built and shipped a cross-platform desktop app around
+        the Claude Code CLI, with persistent terminals, project switching,
+        agent status, and Git diffs. Moving session indexing into Rust cut a
+        1,848-session benchmark from 2.8 seconds to 0.7.</p>
+        <p class="tech">TypeScript · Electron · React · Rust</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://apps.apple.com/us/app/newsnine/id6759874484">NewsNine<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I shipped an iOS news app and built its React Native and
+        Supabase pipeline to ingest coverage from more than 30 publishers,
+        cluster overlapping stories, and produce one multi-source brief per
+        event.</p>
+        <p class="tech">TypeScript · React Native · Expo · Supabase</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/CacheForge">CacheForge<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">CacheForge adapts the method from Google DeepMind's
+        <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch
+        paper</a> to discover CPU cache algorithms. An LLM generates C++
+        replacement policies, compiles them into ChampSim, and benchmarks them
+        on SPEC CPU traces; measured IPC and a retrieval memory of prior
+        experiments guide each new generation.</p>
+        <p class="tech">Python · C++ · ChampSim · SQLite · Groq · GPT-4o</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I trained a CARLA driving policy from a semantic camera
+        and vehicle state using PPO and behavior cloning, then connected it to
+        ROS 2. Its best evaluation episode completed 33% of an urban route;
+        full-route driving remains unsolved.</p>
+        <p class="tech">Python · PyTorch · Stable-Baselines3 · CARLA · ROS 2</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I adapted LLM-guided program search to implied-volatility
+        surfaces. Generated Python fitters are sandboxed, tested on 15 real and
+        synthetic datasets, and rejected for calendar or butterfly arbitrage;
+        across 96 candidates, the best beat ten classical baselines with zero
+        violations.</p>
+        <p class="tech">Python · NumPy · SciPy · SQLite · Groq</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">options-engine<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built a C++20 and Python options engine with a
+        lock-free ring buffer, pybind11 analytics, and IBKR execution. The
+        systems path benchmarked at 29 million messages per second and
+        16.7&times; over Python; the trading backtest remained too small to call
+        conclusive.</p>
+        <p class="tech">C++20 · Python · pybind11 · CMake · Interactive Brokers API</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/receipts">Receipts<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built a Mac-local iMessage agent that turns unanswered
+        questions, promises, and IOUs into a SQLite ledger and sends a daily
+        digest to your own thread. Its outbound adapter has no recipient
+        argument, so the agent cannot message anyone else.</p>
+        <p class="tech">TypeScript · Bun · SQLite · Photon iMessage Kit · Groq</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/starlink-sim">starlink-sim<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built an interactive Starlink pass simulator where
+        network behavior emerges from orbital geometry, phased-array loss,
+        thermal and power state, RF, and retransmissions. Injected hardware
+        faults propagate through the chain, and each dropped packet reports its
+        physical cause.</p>
+        <p class="tech">TypeScript · React · Vite · satellite.js · Recharts</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://almanaccal.com">Almanac<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built and deployed a web app that extracts assignments
+        and exams from a syllabus PDF, lets the student correct them, and syncs
+        the selected dates to Google Calendar.</p>
+        <p class="tech">TypeScript · Next.js · PostgreSQL · Groq · Google Calendar API</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://kno-three.vercel.app/search">Knowledge Hub<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built a Next.js search product that fetches and ranks
+        learning material from six APIs in parallel. Reworking its YouTube
+        requests cut quota use 83%, raising daily search capacity from about 25
+        to 90.</p>
+        <p class="tech">TypeScript · Next.js · Supabase · Upstash Redis</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://ai-filter-hackathon.vercel.app/">TrustLayer<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">For Nutanix's intern hackathon, I built local middleware
+        that masks sensitive information before a request reaches an external
+        LLM and restores it after the response. Our team placed third.</p>
+        <p class="tech">TypeScript · Next.js · Python · Flask · llama.cpp</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/polarizer-sim">Polarization Lab<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I built a dependency-free browser optical bench for
+        Malus's law, with draggable polarizers, a live electric-field view, and
+        two- and three-polarizer experiments rendered on Canvas.</p>
+        <p class="tech">JavaScript · HTML · CSS · Canvas API</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 · <a href="../index.html">home</a> · <a href="https://github.com/AadityaMishra1/aadityamishra1.github.io">source</a></p>
+  </footer>
+</main>
+</body>
+</html>
