@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=18">
+  <link rel="stylesheet" href="../style.css?v=19">
 </head>
 <body class="projects-page">
 <main>
@@ -20,6 +20,7 @@
       <a href="../index.html">home</a>
       <a href="https://github.com/AadityaMishra1">github<span class="arr" aria-hidden="true">&#8599;</span></a>
       <a href="../resume.pdf">resume<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="https://linkedin.com/in/aaditya-mishra-ncsu">linkedin<span class="arr" aria-hidden="true">&#8599;</span></a>
       <a href="mailto:amishr26@ncsu.edu">email<span class="arr" aria-hidden="true">&#8599;</span></a>
     </nav>
   </header>
@@ -29,31 +30,77 @@
     <div class="rows">
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/groundwork">groundwork<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I trained a Unitree G1 in Isaac Lab to pick objects
-        off the floor with PPO and no demonstrations. After the first policy
-        gamed my success metric, I rebuilt the evaluator around contact physics;
-        the new policy succeeded in 229 of 300 trials that began near the
-        object. The full walk-to-grasp chain remains unsolved.</p>
-        <p class="tech">Python · PyTorch · Isaac Lab · RSL-RL</p>
-      </article>
-
-      <article class="row">
-        <span class="k">Curious</span>
-        <p class="desc">I attached an 83M-parameter side transformer to a
-        frozen 4B code model and built the PyTorch training and evaluation
-        system around it. The latest completed run reduced held-out next-token
-        loss by 5.6% without changing the base weights, but has not improved
-        end-to-end coding yet.</p>
-        <p class="tech">Python · PyTorch · Hugging Face Transformers · CUDA</p>
+        <p class="desc">I trained a 35-DoF Unitree G1 in Isaac Lab to pick
+        objects off the floor, using PPO across 2,048 parallel environments and
+        no demonstrations. The action space mattered more than the reward:
+        switching from absolute joint targets to delta actions raised the share
+        of lifts that became stable holds from 17% to 97%. The policy also gamed
+        my success metric, at one point by propping itself on one hand and
+        pinning the object to its thigh. I only caught that by watching the
+        footage, then added posture checks. It now succeeds in 229 of 300 trials
+        (76.3%) from near starts. I also wrote a MuJoCo whole-body IK solver that
+        checks grasp poses for balance and torque limits. Walking to the object
+        isn't chained in yet, and everything here is simulation only.</p>
+        <p class="tech">Python · PyTorch · NVIDIA Isaac Lab · MuJoCo</p>
+        <div class="figs">
+          <figure>
+            <video src="../media/g1-pickup.mp4" poster="../media/g1-pickup.webp" width="640" height="360" autoplay loop muted playsinline controls aria-label="Simulated humanoid squatting, picking a red cylinder off the floor and raising it overhead"></video>
+            <figcaption>An earlier policy with the pelvis held fixed. It succeeds in 28.2% of random placements.</figcaption>
+          </figure>
+          <figure>
+            <video src="../media/g1-walk-kneel.mp4" poster="../media/g1-walk-kneel.webp" width="640" height="360" autoplay loop muted playsinline controls aria-label="Nine simulated humanoids stopping, kneeling, and standing back up"></video>
+            <figcaption>Separate walking and kneeling policies, not yet chained to the grasp.</figcaption>
+          </figure>
+        </div>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built and shipped a cross-platform desktop app around
-        the Claude Code CLI, with persistent terminals, project switching,
-        agent status, and Git diffs. Moving session indexing into Rust cut a
-        1,848-session benchmark from 2.8 seconds to 0.7.</p>
+        <p class="desc">I built and shipped a cross-platform desktop app for
+        Claude Code, with persistent PTY terminals, project switching, live agent
+        status, and Git diffs. Releases include notarized macOS builds and a
+        Homebrew tap. Rewriting session indexing in parallel Rust cut a scan of
+        1,800+ sessions from 2.8&nbsp;s to 0.7&nbsp;s.</p>
         <p class="tech">TypeScript · Electron · React · Rust</p>
+        <div class="figs">
+          <figure class="wide">
+            <a href="../media/gilfoyle-main.webp"><img src="../media/gilfoyle-main.webp" width="1600" height="1002" loading="lazy" alt="Gilfoyle main window: projects and files on the left, a Claude Code terminal in the middle, an open file on the right, and an activity feed below"></a>
+            <figcaption>Projects, a Claude Code terminal, an editor, and an activity feed in one window.</figcaption>
+          </figure>
+          <figure>
+            <a href="../media/gilfoyle-agents.webp"><img src="../media/gilfoyle-agents.webp" width="1600" height="1001" loading="lazy" alt="Gilfoyle Tools panel listing MCP servers, one active agent, and hooks under a running terminal"></a>
+            <figcaption>Live agent status.</figcaption>
+          </figure>
+          <figure>
+            <a href="../media/gilfoyle-git.webp"><img src="../media/gilfoyle-git.webp" width="1600" height="1001" loading="lazy" alt="Gilfoyle Git panel showing a before and after diff of a changed file"></a>
+            <figcaption>Before-and-after Git diffs.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="row">
+        <span class="k">Curious-Training</span>
+        <p class="desc">I attached an 83M-parameter side transformer to a frozen
+        Qwen3-4B and trained it on 8,292 coding trajectories. On long contexts
+        (&ge;16K tokens), accuracy on the first token of each reply rises 24
+        percentage points with the base weights untouched, and repositories it
+        never saw in training keep 94% of that gain. The gain is still local: it
+        hasn't raised the end-to-end SWE solve rate yet.</p>
+        <p class="tech">Python · PyTorch · CUDA · vLLM · Docker</p>
+      </article>
+
+      <article class="row">
+        <a class="k" href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">I trained CARLA driving policies from a semantic camera
+        and vehicle state with behavior cloning and PPO, and wrote a 20&nbsp;Hz ROS 2
+        node that publishes the car's speed and controls. Six training runs
+        stalled before I stopped tuning, tested the simulator on its own, and
+        found that its hybrid physics mode had silently frozen 21 of 30 traffic
+        vehicles. The final
+        behavior-cloned policy drives at expert speed, but full routes remain
+        unsolved: its best episode covered 33% of the route, and the average was
+        7%.</p>
+        <p class="tech">Python · PyTorch · Stable-Baselines3 · CARLA · ROS 2</p>
       </article>
 
       <article class="row">
@@ -61,47 +108,39 @@
         <p class="desc">I shipped an iOS news app and built its React Native and
         Supabase pipeline to ingest coverage from more than 30 publishers,
         cluster overlapping stories, and produce one multi-source brief per
-        event.</p>
+        event. Summaries fail over across four LLM providers.</p>
         <p class="tech">TypeScript · React Native · Expo · Supabase</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/CacheForge">CacheForge<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">CacheForge adapts the method from Google DeepMind's
-        <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch
-        paper</a> to discover CPU cache algorithms. An LLM generates C++
-        replacement policies, compiles them into ChampSim, and benchmarks them
-        on SPEC CPU traces; measured IPC and a retrieval memory of prior
-        experiments guide each new generation.</p>
-        <p class="tech">Python · C++ · ChampSim · SQLite · Groq · GPT-4o</p>
-      </article>
-
-      <article class="row">
-        <a class="k" href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I trained a CARLA driving policy from a semantic camera
-        and vehicle state using PPO and behavior cloning, then connected it to
-        ROS 2. Its best evaluation episode completed 33% of an urban route;
-        full-route driving remains unsolved.</p>
-        <p class="tech">Python · PyTorch · Stable-Baselines3 · CARLA · ROS 2</p>
+        <p class="desc">In a course team project, we adapted Google DeepMind's
+        <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch</a>
+        to discover CPU cache-replacement policies. An LLM writes C++ policies,
+        which are compiled into ChampSim and benchmarked on 10 SPEC CPU2006
+        traces. I designed the prompting framework and led the evaluation,
+        running 200+ full simulations. Our best policy fits in 40.2&nbsp;KiB and only
+        just edges out Hawkeye, by 0.19% IPC.</p>
+        <p class="tech">Python · C++ · ChampSim · SQLite · Docker</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver<span class="arr" aria-hidden="true">&#8599;</span></a>
         <p class="desc">I adapted LLM-guided program search to implied-volatility
         surfaces. Generated Python fitters are sandboxed, tested on 15 real and
-        synthetic datasets, and rejected for calendar or butterfly arbitrage;
-        across 96 candidates, the best beat ten classical baselines with zero
-        violations.</p>
+        synthetic datasets, and penalized for calendar or butterfly arbitrage.
+        Across 96 candidates, the best beat ten classical baselines on a combined
+        accuracy and arbitrage score, with zero violations.</p>
         <p class="tech">Python · NumPy · SciPy · SQLite · Groq</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">options-engine<span class="arr" aria-hidden="true">&#8599;</span></a>
         <p class="desc">I built a C++20 and Python options engine with a
-        lock-free ring buffer, pybind11 analytics, and IBKR execution. The
-        systems path benchmarked at 29 million messages per second and
-        16.7&times; over Python; the trading backtest remained too small to call
-        conclusive.</p>
+        lock-free ring buffer, pybind11 analytics, and IBKR execution. The ring
+        buffer peaks at 29 million messages per second, and the C++ analytics run
+        16.7&times; faster than pure Python. The backtest made only 46 trades in
+        two years, too few to call conclusive.</p>
         <p class="tech">C++20 · Python · pybind11 · CMake · Interactive Brokers API</p>
       </article>
 
@@ -133,15 +172,6 @@
       </article>
 
       <article class="row">
-        <a class="k" href="https://kno-three.vercel.app/search">Knowledge Hub<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built a Next.js search product that fetches and ranks
-        learning material from six APIs in parallel. Reworking its YouTube
-        requests cut quota use 83%, raising daily search capacity from about 25
-        to 90.</p>
-        <p class="tech">TypeScript · Next.js · Supabase · Upstash Redis</p>
-      </article>
-
-      <article class="row">
         <a class="k" href="https://ai-filter-hackathon.vercel.app/">TrustLayer<span class="arr" aria-hidden="true">&#8599;</span></a>
         <p class="desc">For Nutanix's intern hackathon, I built local middleware
         that masks sensitive information before a request reaches an external
@@ -163,5 +193,10 @@
     <p>&copy; 2026 · <a href="../index.html">home</a> · <a href="https://github.com/AadityaMishra1/aadityamishra1.github.io">source</a></p>
   </footer>
 </main>
+<script>
+  // Autoplay ignores the reduced-motion setting, so pause the clips here.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('video').forEach(v => v.pause());
+</script>
 </body>
 </html>
