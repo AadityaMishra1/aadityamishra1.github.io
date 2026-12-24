@@ -20,8 +20,9 @@
       <a href="../index.html">home</a>
       <a href="https://github.com/AadityaMishra1">github<span class="arr" aria-hidden="true">&#8599;</span></a>
       <a href="../resume.pdf">resume<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="https://x.com/aadityamishr_">x<span class="arr" aria-hidden="true">&#8599;</span></a>
       <a href="https://linkedin.com/in/aaditya-mishra-ncsu">linkedin<span class="arr" aria-hidden="true">&#8599;</span></a>
-      <a href="mailto:amishr26@ncsu.edu">email<span class="arr" aria-hidden="true">&#8599;</span></a>
+      <a href="mailto:aadityam2006@gmail.com">email<span class="arr" aria-hidden="true">&#8599;</span></a>
     </nav>
   </header>
 
@@ -30,17 +31,19 @@
     <div class="rows">
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/groundwork">groundwork<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I trained a 35-DoF Unitree G1 in Isaac Lab to pick
-        objects off the floor, using PPO across 2,048 parallel environments and
-        no demonstrations. The action space mattered more than the reward:
-        switching from absolute joint targets to delta actions raised the share
-        of lifts that became stable holds from 17% to 97%. The policy also gamed
-        my success metric, at one point by propping itself on one hand and
-        pinning the object to its thigh. I only caught that by watching the
-        footage, then added posture checks. It now succeeds in 229 of 300 trials
-        (76.3%) from near starts. I also wrote a MuJoCo whole-body IK solver that
-        checks grasp poses for balance and torque limits. Walking to the object
-        isn't chained in yet, and everything here is simulation only.</p>
+        <p class="desc">Teaching a 35-DoF Unitree G1 in Isaac Lab to pick
+        objects off the floor using PPO across 2,048 parallel envs, with zero
+        demonstrations. Early on I kept tweaking the reward and getting nowhere
+        until I realized the action space was the real problem: switching from
+        absolute joint targets to delta actions jumped the share of lifts that
+        turned into stable holds from 17% to 97%. The policy also found sneaky
+        ways to game my success metric, like propping itself up on one hand and
+        pinning the cylinder against its thigh. I only caught that by actually
+        watching the rollout videos and adding posture checks. Right now it
+        pulls off a clean pickup in 229 of 300 tries (76.3%) from near starts. I
+        also wrote a MuJoCo whole-body IK solver to check grasp poses for
+        balance and torque limits. Walking up to the object isn't chained in
+        yet, and everything is still in simulation.</p>
         <p class="tech">Python · PyTorch · NVIDIA Isaac Lab · MuJoCo</p>
         <div class="figs">
           <figure>
@@ -56,11 +59,13 @@
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/Gilfoyle">Gilfoyle<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built and shipped a cross-platform desktop app for
-        Claude Code, with persistent PTY terminals, project switching, live agent
-        status, and Git diffs. Releases include notarized macOS builds and a
-        Homebrew tap. Rewriting session indexing in parallel Rust cut a scan of
-        1,800+ sessions from 2.8&nbsp;s to 0.7&nbsp;s.</p>
+        <p class="desc">A cross-platform desktop app for Claude Code that I
+        built because juggling terminal tabs across repos gets messy fast. It
+        bundles persistent terminals, project switching, live agent status, and
+        Git diffs into one window, with notarized macOS builds and a Homebrew
+        tap. When loading 1,800+ past sessions started taking almost three
+        seconds, I rewrote the scanner in parallel Rust and got it down to
+        0.7&nbsp;s.</p>
         <p class="tech">TypeScript · Electron · React · Rust</p>
         <div class="figs">
           <figure class="wide">
@@ -79,111 +84,121 @@
       </article>
 
       <article class="row">
-        <span class="k">Curious-Training</span>
-        <p class="desc">I attached an 83M-parameter side transformer to a frozen
-        Qwen3-4B and trained it on 8,292 coding trajectories. On long contexts
-        (&ge;16K tokens), accuracy on the first token of each reply rises 24
-        percentage points with the base weights untouched, and repositories it
-        never saw in training keep 94% of that gain. The gain is still local: it
-        hasn't raised the end-to-end SWE solve rate yet.</p>
+        <a class="k" href="https://github.com/AadityaMishra1/curious-training-public">Curious-Training<span class="arr" aria-hidden="true">&#8599;</span></a>
+        <p class="desc">An experiment to see if a small side network can teach a
+        frozen LLM new coding habits without ever modifying the base weights. I
+        attached an 83M-parameter side transformer to a frozen Qwen3-4B and
+        trained it on 8,292 coding trajectories. On held-out runs it cuts
+        next-token cross-entropy by nearly 40% while keeping almost all of that
+        gain on repos it never saw in training. So far the win is still local,
+        though, and it hasn't raised the end-to-end SWE solve rate yet.</p>
         <p class="tech">Python · PyTorch · CUDA · vLLM · Docker</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/UrbanZero">UrbanZero<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I trained CARLA driving policies from a semantic camera
-        and vehicle state with behavior cloning and PPO, and wrote a 20&nbsp;Hz ROS 2
-        node that publishes the car's speed and controls. Six training runs
-        stalled before I stopped tuning, tested the simulator on its own, and
-        found that its hybrid physics mode had silently frozen 21 of 30 traffic
-        vehicles. The final
-        behavior-cloned policy drives at expert speed, but full routes remain
-        unsolved: its best episode covered 33% of the route, and the average was
-        7%.</p>
+        <p class="desc">Self-driving policies trained in CARLA from a semantic
+        camera and vehicle state using behavior cloning and PPO, hooked up to a
+        20&nbsp;Hz ROS 2 node for speed and controls. Six training runs in a row
+        stalled out before I stopped messing with hyperparameters, tested the
+        simulator by itself, and realized its hybrid physics mode was silently
+        freezing 21 of the 30 traffic cars. The final behavior-cloned policy
+        drives at expert speed, though full routes are still unsolved: its best
+        run got 33% of the way through, and the average was 7%.</p>
         <p class="tech">Python · PyTorch · Stable-Baselines3 · CARLA · ROS 2</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://apps.apple.com/us/app/newsnine/id6759874484">NewsNine<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I shipped an iOS news app and built its React Native and
-        Supabase pipeline to ingest coverage from more than 30 publishers,
-        cluster overlapping stories, and produce one multi-source brief per
-        event. Summaries fail over across four LLM providers.</p>
+        <p class="desc">An iOS news app I shipped to the App Store, built with
+        React Native and Supabase. The backend pulls stories from 30+
+        publishers, groups articles covering the same event, and writes one
+        short brief per story, failing over across four LLM providers if one API
+        acts up.</p>
         <p class="tech">TypeScript · React Native · Expo · Supabase</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/CacheForge">CacheForge<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">In a course team project, we adapted Google DeepMind's
+        <p class="desc">For a computer architecture class project, my team
+        adapted Google DeepMind's
         <a href="https://www.nature.com/articles/s41586-023-06924-6">FunSearch</a>
-        to discover CPU cache-replacement policies. An LLM writes C++ policies,
-        which are compiled into ChampSim and benchmarked on 10 SPEC CPU2006
-        traces. I designed the prompting framework and led the evaluation,
-        running 200+ full simulations. Our best policy fits in 40.2&nbsp;KiB and only
-        just edges out Hawkeye, by 0.19% IPC.</p>
+        to evolve CPU cache-replacement policies. An LLM generates C++ policies,
+        compiles them into ChampSim, and benchmarks them across 10 SPEC CPU2006
+        traces. I built the prompting loop and ran 200+ simulations. Our best
+        policy fits in 40.2&nbsp;KiB and barely edges out Hawkeye by 0.19%
+        IPC.</p>
         <p class="tech">Python · C++ · ChampSim · SQLite · Docker</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/OptionsEvolver">OptionsEvolver<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I adapted LLM-guided program search to implied-volatility
-        surfaces. Generated Python fitters are sandboxed, tested on 15 real and
-        synthetic datasets, and penalized for calendar or butterfly arbitrage.
-        Across 96 candidates, the best beat ten classical baselines on a combined
-        accuracy and arbitrage score, with zero violations.</p>
+        <p class="desc">Same LLM-guided program search idea, pointed at
+        implied-volatility surfaces. Generated Python fitters run in a sandbox
+        across 15 real and synthetic datasets and get penalized for calendar or
+        butterfly arbitrage. Out of 96 candidates, the best one beat ten
+        classical baselines on accuracy and arbitrage score with zero
+        violations.</p>
         <p class="tech">Python · NumPy · SciPy · SQLite · Groq</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/Contrarian-Options-Alpha-Engine">options-engine<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built a C++20 and Python options engine with a
-        lock-free ring buffer, pybind11 analytics, and IBKR execution. The ring
-        buffer peaks at 29 million messages per second, and the C++ analytics run
-        16.7&times; faster than pure Python. The backtest made only 46 trades in
-        two years, too few to call conclusive.</p>
+        <p class="desc">A C++20 and Python options engine I put together to
+        learn low-latency systems, with a lock-free ring buffer, pybind11
+        pricing bindings, and Interactive Brokers execution. The ring buffer
+        tops out at 29 million messages a second and the C++ analytics run
+        16.7&times; faster than pure Python. The backtest only took 46 trades
+        over two years, though, which is way too few to call conclusive.</p>
         <p class="tech">C++20 · Python · pybind11 · CMake · Interactive Brokers API</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/receipts">Receipts<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built a Mac-local iMessage agent that turns unanswered
-        questions, promises, and IOUs into a SQLite ledger and sends a daily
-        digest to your own thread. Its outbound adapter has no recipient
-        argument, so the agent cannot message anyone else.</p>
+        <p class="desc">A local Mac iMessage helper that scans for unanswered
+        questions, promises, and IOUs, logs them in SQLite, and texts a daily
+        digest back to my own thread. The send function doesn't even accept a
+        recipient argument, so there's no way for it to accidentally message
+        anyone else.</p>
         <p class="tech">TypeScript · Bun · SQLite · Photon iMessage Kit · Groq</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/starlink-sim">starlink-sim<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built an interactive Starlink pass simulator where
-        network behavior emerges from orbital geometry, phased-array loss,
-        thermal and power state, RF, and retransmissions. Injected hardware
-        faults propagate through the chain, and each dropped packet reports its
-        physical cause.</p>
+        <p class="desc">An interactive browser simulator for Starlink satellite
+        passes. Instead of faking packet loss with random numbers, network
+        behavior comes straight out of orbital geometry, phased-array loss,
+        power and thermal state, RF links, and retransmissions. You can inject
+        hardware faults and watch them ripple through the chain, with each
+        dropped packet reporting its physical cause.</p>
         <p class="tech">TypeScript · React · Vite · satellite.js · Recharts</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://almanaccal.com">Almanac<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built and deployed a web app that extracts assignments
-        and exams from a syllabus PDF, lets the student correct them, and syncs
-        the selected dates to Google Calendar.</p>
+        <p class="desc">Built this after getting tired of copying syllabus
+        deadlines into my calendar at the start of every semester. Upload a
+        syllabus PDF, it pulls out assignments and exam dates, lets you fix
+        anything it missed, and syncs the ones you want straight to Google
+        Calendar.</p>
         <p class="tech">TypeScript · Next.js · PostgreSQL · Groq · Google Calendar API</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://ai-filter-hackathon.vercel.app/">TrustLayer<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">For Nutanix's intern hackathon, I built local middleware
-        that masks sensitive information before a request reaches an external
-        LLM and restores it after the response. Our team placed third.</p>
+        <p class="desc">Our team's project for Nutanix's intern hackathon, where
+        we took third place. It's a local proxy running llama.cpp that masks
+        personal info before a prompt reaches an external LLM and swaps the real
+        values back in on the response.</p>
         <p class="tech">TypeScript · Next.js · Python · Flask · llama.cpp</p>
       </article>
 
       <article class="row">
         <a class="k" href="https://github.com/AadityaMishra1/polarizer-sim">Polarization Lab<span class="arr" aria-hidden="true">&#8599;</span></a>
-        <p class="desc">I built a dependency-free browser optical bench for
-        Malus's law, with draggable polarizers, a live electric-field view, and
-        two- and three-polarizer experiments rendered on Canvas.</p>
+        <p class="desc">A lightweight browser optical bench for playing around
+        with Malus's law. You can drag polarizers, watch the electric field
+        update live, and run two- and three-polarizer experiments, all rendered
+        on plain HTML Canvas with zero dependencies.</p>
         <p class="tech">JavaScript · HTML · CSS · Canvas API</p>
       </article>
     </div>
